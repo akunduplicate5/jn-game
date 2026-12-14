@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Juragan Nusantara</title>
-<meta name="jn-ver" content="22">
+<meta name="jn-ver" content="23">
 <style>html,body{margin:0;background:#f2dfb8}</style>
 <script>
 /* pemuat game + update otomatis. Tugasnya: pilih versi game (bawaan file ini, atau yang lebih baru hasil unduhan), lalu menjalankannya.
    Saat online, ia mengambil versi terbaru dari alamat di bawah dan memakainya pada pembukaan berikutnya. */
 (function () {
-  var VER = 22, URL = 'https://akunduplicate5.github.io/jn-game/index.html', K = 'jn_upd_v1', F = 'jn_upd_try', TAG = '<scr' + 'ipt type="text/x-jn" id="jn-' + 'embedded">';
+  var VER = 23, URL = 'https://akunduplicate5.github.io/jn-game/index.html', K = 'jn_upd_v1', F = 'jn_upd_try', TAG = '<scr' + 'ipt type="text/x-jn" id="jn-' + 'embedded">';
   try { if (window.claude && window.claude.use) return; } catch (e) {}
   window.JN_UPD = { ver: VER, url: URL };
   function verOf(h) { var m = /<meta name="jn-ver" content="(\d+)"/.exec(h || ''); return m ? +m[1] : 0; }
@@ -2636,7 +2636,7 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
   // Proyek Firebase bawaan (versi file/hosting). Di dalam artefak claude.ai tidak dipakai (Firebase diblokir di sana).
   var BUILTIN = { apiKey: "AIzaSyCV64iZuzNgnczDlDALB2E2hL1QWg6q5lY", authDomain: "wni-simulator-monopoly.firebaseapp.com", projectId: "wni-simulator-monopoly", storageBucket: "wni-simulator-monopoly.firebasestorage.app", messagingSenderId: "85724127996", appId: "1:85724127996:web:c4888b627b2c03184a2d79" };
   var inArtifact = !!(globalThis.claude && globalThis.claude.use);
-  JN.BUILD = 'v22 · 14 Des 4 lencana: centang, palu, partner, mahkota';
+  JN.BUILD = 'v23 · 14 Des lencana bisa dipasang/dilepas';
   JN.CONFIG = {
     firebase: saved || (inArtifact ? null : BUILTIN),
     open: !saved && !inArtifact, // config bawaan memakai mode langsung (tanpa login Firebase)
@@ -4817,7 +4817,7 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
   }
   B.list = function (name) { // daftar lencana yang tampil untuk sebuah nama, berurutan
     var k = key(name), e = cache[k] || {}, st = STATIC[k] || [], g = (e.g || []).filter(function (x) { return SPECIAL.indexOf(x) >= 0; });
-    var all = []; SPECIAL.forEach(function (x) { if (st.indexOf(x) >= 0 || g.indexOf(x) >= 0) all.push(x); });
+    var off = e.off || [], all = []; SPECIAL.forEach(function (x) { if ((st.indexOf(x) >= 0 || g.indexOf(x) >= 0) && off.indexOf(x) < 0) all.push(x); });
     return all;
   };
   B.owned = function (name) { var k = key(name), e = cache[k] || {}, st = STATIC[k] || []; var s = SPECIAL.filter(function (x) { return st.indexOf(x) >= 0 || (e.g || []).indexOf(x) >= 0; }); return s; };
@@ -4853,8 +4853,8 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
     var g = [];
     if (gd && gd.g != null && gd.s) { var arr = String(gd.g).split(',').filter(Boolean).sort(); if (await verifyGrant(k, arr, gd.t, gd.s)) g = arr; }
     if (JSON.stringify(g) !== JSON.stringify(e.g || [])) { e.g = g; ch = true; }
-    var pick = pd && pd.pick && SVG[pd.pick] ? pd.pick : '';
-    if (pick !== (e.pick || '') && !(k === myKey() && e.local)) { e.pick = pick; ch = true; }
+    var off = pd && pd.off ? String(pd.off).split(',').filter(function (x) { return SPECIAL.indexOf(x) >= 0; }).sort() : [];
+    if (JSON.stringify(off) !== JSON.stringify(e.off || []) && !(k === myKey() && e.local)) { e.off = off; ch = true; }
     return ch;
   }
   function myKey() { try { var u = JN.Account.user(); return u ? key(u.name) : ''; } catch (e) { return ''; } }
@@ -4866,22 +4866,32 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
   async function pushPick() {
     var k = myKey(); if (!k) return; var e = cache[k]; if (!e || !e.local) return;
     var N = await srv(); if (!N) return;
-    try { await N.cloudSet('badgepick', k, { name: JN.Account.user().name, pick: e.pick || '', t: Date.now() }); e.local = 0; save(); } catch (er) {}
+    try { await N.cloudSet('badgepick', k, { name: JN.Account.user().name, off: (e.off || []).join(','), t: Date.now() }); e.local = 0; save(); } catch (er) {}
   }
-  B.setPick = async function (id) {
-    var k = myKey(); if (!k) return false; var e = cache[k] || (cache[k] = {});
-    e.pick = id || ''; e.local = 1; save(); paintAll(); await pushPick(); return !e.local;
+  B.toggle = async function (id) { // pasang / lepas satu lencana milik sendiri
+    var k = myKey(); if (!k || SPECIAL.indexOf(id) < 0) return;
+    var e = cache[k] || (cache[k] = {}), off = (e.off || []).slice(), i = off.indexOf(id);
+    if (i >= 0) off.splice(i, 1); else off.push(id);
+    e.off = off.sort(); e.local = 1; save(); paintAll(); await pushPick();
   };
   /* ---------- tampilan ---------- */
   function $q(s, r) { return (r || document).querySelector(s); }
   B.open = function () {
-    var u = JN.Account.user(); if (!u) { JN.UI.toast('Masuk dulu untuk melihat lencana.', 'bad'); return; }
-    var k = key(u.name), isOwner = k === 'owner', mine = B.owned(u.name);
+    var u = JN.Account.user(); if (!u) { JN.UI.toast('Masuk dulu untuk mengatur lencana.', 'bad'); return; }
+    var k = key(u.name), isOwner = k === 'owner';
     var ctl = JN.UI.modal({ title: 'Lencana', subtitle: u.name, theme: 'plain', body: '', buttons: [{ id: 'ok', label: 'Tutup' }] });
-    var all = SPECIAL.map(function (id) { var has = mine.indexOf(id) >= 0; return '<div class="bd-item' + (has ? ' on' : '') + '"' + (has ? '' : ' style="opacity:.45"') + '>' + SVG[id] + '<span>' + esc(NAMES[id]) + '</span>' + (has ? '' : '<small>Belum punya</small>') + '</div>'; }).join('');
-    ctl.setBody('<p class="fine">Lencana diberikan oleh OWNER dan tampil di samping namamu untuk semua pemain.</p><div class="bd-grid">' + all + '</div>' +
-      '<div class="bd-now">Tampil sekarang: <span class="bd-pre">' + (html(u.name) || '<i>belum ada</i>') + '</span></div>' + (isOwner ? '<button class="btn bd-own" type="button">Panel OWNER</button>' : ''));
-    var ow = $q('.bd-own', ctl.el); if (ow) ow.onclick = function () { JN.Audio.click(); ctl.close('ok'); ownerPanel(); };
+    function draw() {
+      var mine = B.owned(u.name), off = (cache[k] || {}).off || [];
+      var all = SPECIAL.map(function (id) {
+        var has = mine.indexOf(id) >= 0, on = has && off.indexOf(id) < 0;
+        return '<button class="bd-item' + (on ? ' on' : '') + '" type="button" data-id="' + id + '"' + (has ? '' : ' disabled') + '>' + SVG[id] + '<span>' + esc(NAMES[id]) + '</span><small>' + (!has ? 'Belum punya' : on ? 'Dipakai' : 'Dilepas') + '</small></button>';
+      }).join('');
+      ctl.setBody('<p class="fine">Ketuk lencana untuk memakai atau melepasnya. Lencana diberikan oleh OWNER, dan yang dipakai tampil di samping namamu untuk semua pemain.</p><div class="bd-grid">' + all + '</div>' +
+        '<div class="bd-now">Tampil sekarang: <span class="bd-pre">' + (html(u.name) || '<i>tidak ada</i>') + '</span></div>' + (isOwner ? '<button class="btn bd-own" type="button">Panel OWNER</button>' : ''));
+      ctl.el.querySelectorAll('.bd-item:not([disabled])').forEach(function (b) { b.onclick = async function () { JN.Audio.click(); await B.toggle(b.getAttribute('data-id')); draw(); }; });
+      var ow = $q('.bd-own', ctl.el); if (ow) ow.onclick = function () { JN.Audio.click(); ctl.close('ok'); ownerPanel(); };
+    }
+    draw();
   };
   /* ---------- panel OWNER ---------- */
   async function unlock(pw) {
