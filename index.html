@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Juragan Nusantara</title>
-<meta name="jn-ver" content="21">
+<meta name="jn-ver" content="22">
 <style>html,body{margin:0;background:#f2dfb8}</style>
 <script>
 /* pemuat game + update otomatis. Tugasnya: pilih versi game (bawaan file ini, atau yang lebih baru hasil unduhan), lalu menjalankannya.
    Saat online, ia mengambil versi terbaru dari alamat di bawah dan memakainya pada pembukaan berikutnya. */
 (function () {
-  var VER = 21, URL = 'https://akunduplicate5.github.io/jn-game/index.html', K = 'jn_upd_v1', F = 'jn_upd_try', TAG = '<scr' + 'ipt type="text/x-jn" id="jn-' + 'embedded">';
+  var VER = 22, URL = 'https://akunduplicate5.github.io/jn-game/index.html', K = 'jn_upd_v1', F = 'jn_upd_try', TAG = '<scr' + 'ipt type="text/x-jn" id="jn-' + 'embedded">';
   try { if (window.claude && window.claude.use) return; } catch (e) {}
   window.JN_UPD = { ver: VER, url: URL };
   function verOf(h) { var m = /<meta name="jn-ver" content="(\d+)"/.exec(h || ''); return m ? +m[1] : 0; }
@@ -465,8 +465,11 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
 .vbs { display: inline-flex; align-items: center; vertical-align: middle; gap: .12em; }
 .vbs:empty { display: none; }
 .bd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; margin: 12px 0; }
-.bd-item { position: relative; border: 3px solid var(--ink); border-radius: 14px; background: var(--paper); padding: 10px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 5px; font: 700 13px var(--body); color: var(--ink); cursor: pointer; text-align: center; }
+.bd-item { justify-content: flex-start; position: relative; border: 3px solid var(--ink); border-radius: 14px; background: var(--paper); padding: 10px 4px 8px; display: flex; flex-direction: column; align-items: center; gap: 5px; font: 700 13px var(--body); color: var(--ink); cursor: pointer; text-align: center; }
 .bd-item svg.vb { width: 34px; height: 34px; margin: 0; vertical-align: 0; }
+.vbe { display: inline-block; width: auto; height: auto; font-size: 1em; line-height: 1; margin-left: .28em; vertical-align: -.08em; font-style: normal; }
+.bd-item .vbe { font-size: 32px; margin: 0; }
+.bd-pre .vbe { font-size: 22px; margin: 0 4px 0 0; vertical-align: middle; }
 .bd-item.on { outline: 4px solid #ffc928; outline-offset: 1px; }
 .bd-item[disabled] { opacity: .5; cursor: default; }
 .bd-item small { font-size: 11px; color: var(--muted); }
@@ -2633,7 +2636,7 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
   // Proyek Firebase bawaan (versi file/hosting). Di dalam artefak claude.ai tidak dipakai (Firebase diblokir di sana).
   var BUILTIN = { apiKey: "AIzaSyCV64iZuzNgnczDlDALB2E2hL1QWg6q5lY", authDomain: "wni-simulator-monopoly.firebaseapp.com", projectId: "wni-simulator-monopoly", storageBucket: "wni-simulator-monopoly.firebasestorage.app", messagingSenderId: "85724127996", appId: "1:85724127996:web:c4888b627b2c03184a2d79" };
   var inArtifact = !!(globalThis.claude && globalThis.claude.use);
-  JN.BUILD = 'v21 · 14 Des lencana akun + update langsung terpasang';
+  JN.BUILD = 'v22 · 14 Des 4 lencana: centang, palu, partner, mahkota';
   JN.CONFIG = {
     firebase: saved || (inArtifact ? null : BUILTIN),
     open: !saved && !inArtifact, // config bawaan memakai mode langsung (tanpa login Firebase)
@@ -4792,7 +4795,7 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
    Pemberian OWNER ditandatangani (ECDSA P-256) dan diperiksa tiap perangkat, jadi tidak bisa dipalsukan lewat database. */
 (function () {
   var JN = (globalThis.JN = globalThis.JN || {});
-  var SVG = {"centang": "<svg class=\"vb\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Centang biru\"><title>Centang biru</title><path fill=\"#1d9bf0\" stroke=\"#1d9bf0\" stroke-width=\"1.2\" stroke-linejoin=\"round\" d=\"M12.00 0.80 L13.93 2.29 L16.29 1.65 L17.50 3.77 L19.92 4.08 L20.23 6.50 L22.35 7.71 L21.71 10.07 L23.20 12.00 L21.71 13.93 L22.35 16.29 L20.23 17.50 L19.92 19.92 L17.50 20.23 L16.29 22.35 L13.93 21.71 L12.00 23.20 L10.07 21.71 L7.71 22.35 L6.50 20.23 L4.08 19.92 L3.77 17.50 L1.65 16.29 L2.29 13.93 L0.80 12.00 L2.29 10.07 L1.65 7.71 L3.77 6.50 L4.08 4.08 L6.50 3.77 L7.71 1.65 L10.07 2.29Z\"/><path d=\"M7.3 12.2l3.2 3.2 6.2-6.8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "palu": "<svg class=\"vb\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Pengembang\"><title>Pengembang</title><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#2e1f8f\"/><circle cx=\"12\" cy=\"12\" r=\"9.4\" fill=\"#5b4df0\"/><circle cx=\"12\" cy=\"12\" r=\"9.4\" fill=\"none\" stroke=\"#a79bff\" stroke-width=\".8\"/><g transform=\"rotate(45 12 12)\"><rect x=\"11\" y=\"9\" width=\"2\" height=\"9.6\" rx=\"1\" fill=\"#f5e7c8\"/><rect x=\"6.6\" y=\"4.6\" width=\"10.8\" height=\"4.8\" rx=\"1.3\" fill=\"#fff\"/><rect x=\"10.2\" y=\"9.4\" width=\"3.6\" height=\"1.3\" rx=\".5\" fill=\"#ffd166\"/></g><path d=\"M12.00 0.00 L14.94 7.95 L23.41 8.29 L16.76 13.55 L19.05 21.71 L12.00 17.00 L4.95 21.71 L7.24 13.55 L0.59 8.29 L9.06 7.95Z\" fill=\"#ffd166\" transform=\"translate(16.3 4.2) scale(.14)\"/></svg>", "mahkota": "<svg class=\"vb\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Mahkota\"><title>Mahkota</title><path d=\"M3.8 17.6L2.9 8.4l5 3.9L12 5l4.1 7.3 5-3.9-.9 9.2z\" fill=\"#ffbe1a\" stroke=\"#a86a00\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"18.4\" width=\"16\" height=\"2.6\" rx=\"1.2\" fill=\"#ffbe1a\" stroke=\"#a86a00\" stroke-width=\"1.2\"/><circle cx=\"12\" cy=\"5\" r=\"1.4\" fill=\"#ff5a5f\"/><circle cx=\"2.9\" cy=\"8.2\" r=\"1.2\" fill=\"#ff5a5f\"/><circle cx=\"21.1\" cy=\"8.2\" r=\"1.2\" fill=\"#ff5a5f\"/></svg>", "bintang": "<svg class=\"vb\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Bintang\"><title>Bintang</title><path d=\"M12.00 2.20 L14.59 9.04 L21.89 9.39 L16.18 13.96 L18.11 21.01 L12.00 17.00 L5.89 21.01 L7.82 13.96 L2.11 9.39 L9.41 9.04Z\" fill=\"#ffc928\" stroke=\"#b98200\" stroke-width=\"1.3\" stroke-linejoin=\"round\"/></svg>", "api": "<svg class=\"vb\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Api\"><title>Api</title><path d=\"M12 2.6c0 0 6.2 5.4 6.2 11.6a6.2 6.2 0 01-12.4 0C5.8 8 12 2.6 12 2.6z\" fill=\"#ff6b2c\" stroke=\"#b83c0a\" stroke-width=\"1.1\" stroke-linejoin=\"round\"/><path d=\"M12 11c0 0 3.1 2.6 3.1 5.1a3.1 3.1 0 01-6.2 0C8.9 13.6 12 11 12 11z\" fill=\"#ffd23f\"/></svg>", "petir": "<svg class=\"vb\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Petir\"><title>Petir</title><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#6d28d9\"/><path d=\"M13.6 3.4L6.6 13.2h4.6l-1 7.4 7.2-10.2h-4.7z\" fill=\"#ffd60a\" stroke=\"#fff3a6\" stroke-width=\".6\" stroke-linejoin=\"round\"/></svg>", "permata": "<svg class=\"vb\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Permata\"><title>Permata</title><path d=\"M7 4.2h10l4 5.6-9 11-9-11z\" fill=\"#38bdf8\" stroke=\"#0b6aa8\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path d=\"M3 9.8h18M9 4.2l-2 5.6 5 11 5-11-2-5.6\" fill=\"none\" stroke=\"#e0f6ff\" stroke-width=\".9\" stroke-linejoin=\"round\"/></svg>", "hati": "<svg class=\"vb\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Hati\"><title>Hati</title><path d=\"M12 20.8C5 15.4 2.8 12 2.8 8.9A4.7 4.7 0 0112 7a4.7 4.7 0 019.2 1.9c0 3.1-2.2 6.5-9.2 11.9z\" fill=\"#ef4444\" stroke=\"#a11d1d\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path d=\"M6.6 8.4a2.4 2.4 0 012.4-1.6\" fill=\"none\" stroke=\"#ffb4b4\" stroke-width=\"1.4\" stroke-linecap=\"round\"/></svg>", "perisai": "<svg class=\"vb\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Perisai\"><title>Perisai</title><path d=\"M12 2.6l7.6 2.8v6.2c0 4.7-3.3 8.2-7.6 9.7-4.3-1.5-7.6-5-7.6-9.7V5.4z\" fill=\"#14b8a6\" stroke=\"#0b6b61\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path d=\"M8.2 11.6l2.8 2.8 4.8-5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "daun": "<svg class=\"vb\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Daun\"><title>Daun</title><circle cx=\"12\" cy=\"12\" r=\"11\" fill=\"#15803d\"/><path d=\"M12 4.2c4.6 3 5.8 8.6 0 15.6-5.8-7-4.6-12.6 0-15.6z\" fill=\"#86efac\" stroke=\"#dcfce7\" stroke-width=\".6\" stroke-linejoin=\"round\"/><path d=\"M12 7v12.8\" stroke=\"#15803d\" stroke-width=\"1.2\" stroke-linecap=\"round\"/></svg>"}, NAMES = {"centang": "Centang biru", "palu": "Pengembang", "mahkota": "Mahkota", "bintang": "Bintang", "api": "Api", "petir": "Petir", "permata": "Permata", "hati": "Hati", "perisai": "Perisai", "daun": "Daun"}, FREE = ["bintang", "api", "petir", "permata", "hati", "perisai", "daun"], SPECIAL = ["centang", "palu", "mahkota"];
+  var SVG = {"centang": "<svg class=\"vb\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Centang biru\"><title>Centang biru</title><path fill=\"#1d9bf0\" stroke=\"#1d9bf0\" stroke-width=\"1.2\" stroke-linejoin=\"round\" d=\"M12.00 0.80 L13.93 2.29 L16.29 1.65 L17.50 3.77 L19.92 4.08 L20.23 6.50 L22.35 7.71 L21.71 10.07 L23.20 12.00 L21.71 13.93 L22.35 16.29 L20.23 17.50 L19.92 19.92 L17.50 20.23 L16.29 22.35 L13.93 21.71 L12.00 23.20 L10.07 21.71 L7.71 22.35 L6.50 20.23 L4.08 19.92 L3.77 17.50 L1.65 16.29 L2.29 13.93 L0.80 12.00 L2.29 10.07 L1.65 7.71 L3.77 6.50 L4.08 4.08 L6.50 3.77 L7.71 1.65 L10.07 2.29Z\"/><path d=\"M7.3 12.2l3.2 3.2 6.2-6.8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "palu": "<span class=\"vb vbe\" role=\"img\" aria-label=\"Palu\" title=\"Palu\">🔨</span>", "partner": "<span class=\"vb vbe\" role=\"img\" aria-label=\"Partner\" title=\"Partner\">🔥</span>", "mahkota": "<svg class=\"vb\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Mahkota\"><title>Mahkota</title><path d=\"M3.8 17.6L2.9 8.4l5 3.9L12 5l4.1 7.3 5-3.9-.9 9.2z\" fill=\"#ffbe1a\" stroke=\"#a86a00\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"18.4\" width=\"16\" height=\"2.6\" rx=\"1.2\" fill=\"#ffbe1a\" stroke=\"#a86a00\" stroke-width=\"1.2\"/><circle cx=\"12\" cy=\"5\" r=\"1.4\" fill=\"#ff5a5f\"/><circle cx=\"2.9\" cy=\"8.2\" r=\"1.2\" fill=\"#ff5a5f\"/><circle cx=\"21.1\" cy=\"8.2\" r=\"1.2\" fill=\"#ff5a5f\"/></svg>"}, NAMES = {"centang": "Centang biru", "palu": "Palu", "partner": "Partner", "mahkota": "Mahkota"}, FREE = [], SPECIAL = ["centang", "palu", "partner", "mahkota"];
   var STATIC = { owner: ['centang', 'palu'], eja: ['centang'] };
   var PUB = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+tqwL0Mmg6YHSBNWuTBrIjSNwCart9w+wEZdy9H74Z60tFAx4CpKwkbTS+gPxvtPQVsUKMgQ5sHfE/avw2beHQ==', OK = { salt: 'HAwvglsD1gElPKGCZbwriQ==', iv: 'pBnQl3zbBjNed3VV', ct: 'YaYZDyurqTNi+G4c7P6Q0vKY4w5Nhgl8DwGRKQ5P7r99t6DcRn9QcY9Uo/Oiw7vr9tgfOhBBl54rOaTNZQcPsfKQBSAQ/woEDkf9LgePiz1+Z9UJHMYwUClGFP90lxnblIYqK1sEM959UfasF/tijClwqjtVBDaKb5CzmPrWTjIlC39RZViV43DG7Ivh6sY+h/KSGHX//IBr1Q==' };
   var LS = 'jn_badges_v1', cache = {}, fetched = {}, queue = {}, qt = null, painting = false;
@@ -4815,7 +4818,6 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
   B.list = function (name) { // daftar lencana yang tampil untuk sebuah nama, berurutan
     var k = key(name), e = cache[k] || {}, st = STATIC[k] || [], g = (e.g || []).filter(function (x) { return SPECIAL.indexOf(x) >= 0; });
     var all = []; SPECIAL.forEach(function (x) { if (st.indexOf(x) >= 0 || g.indexOf(x) >= 0) all.push(x); });
-    if (e.pick && (FREE.indexOf(e.pick) >= 0 || all.indexOf(e.pick) >= 0)) { if (all.indexOf(e.pick) < 0) all.push(e.pick); }
     return all;
   };
   B.owned = function (name) { var k = key(name), e = cache[k] || {}, st = STATIC[k] || []; var s = SPECIAL.filter(function (x) { return st.indexOf(x) >= 0 || (e.g || []).indexOf(x) >= 0; }); return s; };
@@ -4873,21 +4875,13 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
   /* ---------- tampilan ---------- */
   function $q(s, r) { return (r || document).querySelector(s); }
   B.open = function () {
-    var u = JN.Account.user(); if (!u) { JN.UI.toast('Masuk dulu untuk mengatur lencana.', 'bad'); return; }
-    var k = key(u.name), mine = B.owned(u.name), cur = (cache[k] || {}).pick || '', isOwner = k === 'owner';
+    var u = JN.Account.user(); if (!u) { JN.UI.toast('Masuk dulu untuk melihat lencana.', 'bad'); return; }
+    var k = key(u.name), isOwner = k === 'owner', mine = B.owned(u.name);
     var ctl = JN.UI.modal({ title: 'Lencana', subtitle: u.name, theme: 'plain', body: '', buttons: [{ id: 'ok', label: 'Tutup' }] });
-    function draw() {
-      var e = cache[k] || {}, cur2 = e.pick || '';
-      var items = FREE.map(function (id) { return item(id, true, cur2 === id); }).concat(SPECIAL.map(function (id) { return item(id, mine.indexOf(id) >= 0, cur2 === id); }));
-      ctl.setBody('<p class="fine">Pilih satu lencana untuk dipajang di samping namamu. Semua pemain bisa melihatnya.</p><div class="bd-grid">' + items.join('') + '</div>' +
-        '<div class="bd-now">Tampil sekarang: <span class="bd-pre">' + (html(u.name) || '<i>tidak ada</i>') + '</span></div>' +
-        '<button class="btn ghost bd-none" type="button">Lepas lencana pilihan</button>' + (isOwner ? '<button class="btn bd-own" type="button">Panel OWNER</button>' : ''));
-      ctl.el.querySelectorAll('.bd-item:not([disabled])').forEach(function (b) { b.onclick = async function () { JN.Audio.click(); await B.setPick(b.getAttribute('data-id')); draw(); }; });
-      $q('.bd-none', ctl.el).onclick = async function () { JN.Audio.click(); await B.setPick(''); draw(); };
-      var ow = $q('.bd-own', ctl.el); if (ow) ow.onclick = function () { JN.Audio.click(); ctl.close('ok'); ownerPanel(); };
-    }
-    function item(id, can, on) { return '<button class="bd-item' + (on ? ' on' : '') + '" type="button" data-id="' + id + '"' + (can ? '' : ' disabled') + '>' + SVG[id] + '<span>' + esc(NAMES[id]) + '</span>' + (can ? '' : '<small>Khusus</small>') + '</button>'; }
-    draw();
+    var all = SPECIAL.map(function (id) { var has = mine.indexOf(id) >= 0; return '<div class="bd-item' + (has ? ' on' : '') + '"' + (has ? '' : ' style="opacity:.45"') + '>' + SVG[id] + '<span>' + esc(NAMES[id]) + '</span>' + (has ? '' : '<small>Belum punya</small>') + '</div>'; }).join('');
+    ctl.setBody('<p class="fine">Lencana diberikan oleh OWNER dan tampil di samping namamu untuk semua pemain.</p><div class="bd-grid">' + all + '</div>' +
+      '<div class="bd-now">Tampil sekarang: <span class="bd-pre">' + (html(u.name) || '<i>belum ada</i>') + '</span></div>' + (isOwner ? '<button class="btn bd-own" type="button">Panel OWNER</button>' : ''));
+    var ow = $q('.bd-own', ctl.el); if (ow) ow.onclick = function () { JN.Audio.click(); ctl.close('ok'); ownerPanel(); };
   };
   /* ---------- panel OWNER ---------- */
   async function unlock(pw) {
