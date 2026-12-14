@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Juragan Nusantara</title>
-<meta name="jn-ver" content="26">
+<meta name="jn-ver" content="27">
 <style>html,body{margin:0;background:#f2dfb8}</style>
 <script>
 /* pemuat game + update otomatis. Tugasnya: pilih versi game (bawaan file ini, atau yang lebih baru hasil unduhan), lalu menjalankannya.
    Saat online, ia mengambil versi terbaru dari alamat di bawah dan memakainya pada pembukaan berikutnya. */
 (function () {
-  var VER = 26, URL = 'https://akunduplicate5.github.io/jn-game/index.html', K = 'jn_upd_v1', F = 'jn_upd_try', TAG = '<scr' + 'ipt type="text/x-jn" id="jn-' + 'embedded">';
+  var VER = 27, URL = 'https://akunduplicate5.github.io/jn-game/index.html', K = 'jn_upd_v1', F = 'jn_upd_try', TAG = '<scr' + 'ipt type="text/x-jn" id="jn-' + 'embedded">';
   try { if (window.claude && window.claude.use) return; } catch (e) {}
   window.JN_UPD = { ver: VER, url: URL };
   function verOf(h) { var m = /<meta name="jn-ver" content="(\d+)"/.exec(h || ''); return m ? +m[1] : 0; }
@@ -439,7 +439,7 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
   .party { left: var(--gutter-l); transform: none; width: min(480px, 58vw); bottom: calc(8px + env(safe-area-inset-bottom, 0px)); padding: 8px 12px; gap: 6px; }
   .slot-av { width: 40px; height: 40px; font-size: 20px; } .sheet-card { padding: 12px 16px; gap: 6px; }
 }
-@media (max-width: 520px) and (orientation: portrait) { .lb-logo { display: none; } .lb-prof { max-width: 52vw; } .ico { width: 42px; height: 42px; } .lb-icons { gap: 6px; } }
+@media (max-width: 520px) and (orientation: portrait) { .lb-logo { display: none; } .lb-top { flex-wrap: wrap; gap: 8px; } .lb-prof { max-width: 100%; min-width: 0; } .ico { width: 40px; height: 40px; border-radius: 12px; border-width: 2.5px; } .ico svg { width: 22px; height: 22px; } .lb-icons { gap: 5px; flex-wrap: wrap; width: 100%; justify-content: flex-end; } }
 
 @media (orientation: portrait) { .fdrawer { bottom: auto; height: min(50%, 420px); } }
 
@@ -2644,7 +2644,7 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
   // Proyek Firebase bawaan (versi file/hosting). Di dalam artefak claude.ai tidak dipakai (Firebase diblokir di sana).
   var BUILTIN = { apiKey: "AIzaSyCV64iZuzNgnczDlDALB2E2hL1QWg6q5lY", authDomain: "wni-simulator-monopoly.firebaseapp.com", projectId: "wni-simulator-monopoly", storageBucket: "wni-simulator-monopoly.firebasestorage.app", messagingSenderId: "85724127996", appId: "1:85724127996:web:c4888b627b2c03184a2d79" };
   var inArtifact = !!(globalThis.claude && globalThis.claude.use);
-  JN.BUILD = 'v26 · 15 Des tombol skin pion di menu';
+  JN.BUILD = 'v27 · 15 Des tombol menu muat di HP';
   JN.CONFIG = {
     firebase: saved || (inArtifact ? null : BUILTIN),
     open: !saved && !inArtifact, // config bawaan memakai mode langsung (tanpa login Firebase)
