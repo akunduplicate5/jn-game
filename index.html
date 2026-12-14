@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Juragan Nusantara</title>
-<meta name="jn-ver" content="20">
+<meta name="jn-ver" content="21">
 <style>html,body{margin:0;background:#f2dfb8}</style>
 <script>
 /* pemuat game + update otomatis. Tugasnya: pilih versi game (bawaan file ini, atau yang lebih baru hasil unduhan), lalu menjalankannya.
    Saat online, ia mengambil versi terbaru dari alamat di bawah dan memakainya pada pembukaan berikutnya. */
 (function () {
-  var VER = 20, URL = 'https://akunduplicate5.github.io/jn-game/index.html', K = 'jn_upd_v1', F = 'jn_upd_try', TAG = '<scr' + 'ipt type="text/x-jn" id="jn-' + 'embedded">';
+  var VER = 21, URL = 'https://akunduplicate5.github.io/jn-game/index.html', K = 'jn_upd_v1', F = 'jn_upd_try', TAG = '<scr' + 'ipt type="text/x-jn" id="jn-' + 'embedded">';
   try { if (window.claude && window.claude.use) return; } catch (e) {}
   window.JN_UPD = { ver: VER, url: URL };
   function verOf(h) { var m = /<meta name="jn-ver" content="(\d+)"/.exec(h || ''); return m ? +m[1] : 0; }
@@ -2633,7 +2633,7 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
   // Proyek Firebase bawaan (versi file/hosting). Di dalam artefak claude.ai tidak dipakai (Firebase diblokir di sana).
   var BUILTIN = { apiKey: "AIzaSyCV64iZuzNgnczDlDALB2E2hL1QWg6q5lY", authDomain: "wni-simulator-monopoly.firebaseapp.com", projectId: "wni-simulator-monopoly", storageBucket: "wni-simulator-monopoly.firebasestorage.app", messagingSenderId: "85724127996", appId: "1:85724127996:web:c4888b627b2c03184a2d79" };
   var inArtifact = !!(globalThis.claude && globalThis.claude.use);
-  JN.BUILD = 'v20 · 14 Des lencana akun + panel OWNER';
+  JN.BUILD = 'v21 · 14 Des lencana akun + update langsung terpasang';
   JN.CONFIG = {
     firebase: saved || (inArtifact ? null : BUILTIN),
     open: !saved && !inArtifact, // config bawaan memakai mode langsung (tanpa login Firebase)
@@ -4938,6 +4938,33 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
     nav.insertBefore(b, document.getElementById('lb-set') || null);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBtn); else addBtn();
+})();
+<\/script>
+
+<script>
+/* versi + pasang update otomatis: bila pembaruan sudah terunduh dan pemain sedang di menu/login (bukan di tengah permainan), langsung dimuat ulang. */
+(function () {
+  var JN = (globalThis.JN = globalThis.JN || {});
+  function ver() { var m = /^v(\d+)/.exec(JN.BUILD || ''); return m ? 'v' + m[1] : ''; }
+  function label() {
+    if (document.getElementById('verlbl') || !document.body) return;
+    var d = document.createElement('div'); d.id = 'verlbl'; d.textContent = ver(); d.setAttribute('aria-hidden', 'true');
+    d.style.cssText = 'position:fixed;left:8px;bottom:4px;z-index:5;font:800 11px/1 sans-serif;color:#2a1b12;opacity:.55;pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.5)';
+    document.body.appendChild(d);
+  }
+  var applying = false;
+  function idle() {
+    var hud = document.getElementById('hud'), root = document.getElementById('modal-root'); // HUD tersembunyi = tidak sedang bermain
+    return !!hud && hud.hidden && !(root && root.querySelector('.ov'));
+  }
+  setInterval(function () {
+    label();
+    var u = window.JN_UPD; if (!u || !u.ready || !u.running || u.ready <= u.running || applying) return;
+    if (!idle()) return;
+    applying = true;
+    try { JN.UI.toast('Memasang pembaruan v' + u.ready + '...', 'good'); } catch (e) {}
+    setTimeout(function () { location.reload(); }, 1500);
+  }, 2000);
 })();
 <\/script>
 <script>
