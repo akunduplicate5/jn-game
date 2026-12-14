@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Juragan Nusantara</title>
-<meta name="jn-ver" content="25">
+<meta name="jn-ver" content="26">
 <style>html,body{margin:0;background:#f2dfb8}</style>
 <script>
 /* pemuat game + update otomatis. Tugasnya: pilih versi game (bawaan file ini, atau yang lebih baru hasil unduhan), lalu menjalankannya.
    Saat online, ia mengambil versi terbaru dari alamat di bawah dan memakainya pada pembukaan berikutnya. */
 (function () {
-  var VER = 25, URL = 'https://akunduplicate5.github.io/jn-game/index.html', K = 'jn_upd_v1', F = 'jn_upd_try', TAG = '<scr' + 'ipt type="text/x-jn" id="jn-' + 'embedded">';
+  var VER = 26, URL = 'https://akunduplicate5.github.io/jn-game/index.html', K = 'jn_upd_v1', F = 'jn_upd_try', TAG = '<scr' + 'ipt type="text/x-jn" id="jn-' + 'embedded">';
   try { if (window.claude && window.claude.use) return; } catch (e) {}
   window.JN_UPD = { ver: VER, url: URL };
   function verOf(h) { var m = /<meta name="jn-ver" content="(\d+)"/.exec(h || ''); return m ? +m[1] : 0; }
@@ -2644,7 +2644,7 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
   // Proyek Firebase bawaan (versi file/hosting). Di dalam artefak claude.ai tidak dipakai (Firebase diblokir di sana).
   var BUILTIN = { apiKey: "AIzaSyCV64iZuzNgnczDlDALB2E2hL1QWg6q5lY", authDomain: "wni-simulator-monopoly.firebaseapp.com", projectId: "wni-simulator-monopoly", storageBucket: "wni-simulator-monopoly.firebasestorage.app", messagingSenderId: "85724127996", appId: "1:85724127996:web:c4888b627b2c03184a2d79" };
   var inArtifact = !!(globalThis.claude && globalThis.claude.use);
-  JN.BUILD = 'v25 · 14 Des skin Prabowo tidak T-pose';
+  JN.BUILD = 'v26 · 15 Des tombol skin pion di menu';
   JN.CONFIG = {
     firebase: saved || (inArtifact ? null : BUILTIN),
     open: !saved && !inArtifact, // config bawaan memakai mode langsung (tanpa login Firebase)
@@ -4958,6 +4958,18 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
       } catch (e) { say(e.message || 'Gagal menyimpan.', 1); }
     };
   }
+  B.openSkin = function () {
+    var u = JN.Account.user(); if (!u) { JN.UI.toast('Masuk dulu untuk memilih skin pion.', 'bad'); return; }
+    var ctl = JN.UI.modal({ title: 'Skin pion', subtitle: u.name, theme: 'plain', body: '', buttons: [{ id: 'ok', label: 'Tutup' }] });
+    function draw() {
+      var cur = B.skinOf(u.name), opts = [['', 'Standar']].concat(JN.Skins.ids.map(function (i) { return [i, JN.Skins.meta[i].label]; }));
+      ctl.setBody('<p class="fine">Pilih bentuk pionmu. Pemain lain ikut melihatnya.</p><div class="sk-grid">' + opts.map(function (o) {
+        return '<button class="bd-item sk-item' + (cur === o[0] ? ' on' : '') + '" type="button" data-sk="' + o[0] + '"><span>' + esc(o[1]) + '</span><small>' + (cur === o[0] ? 'Dipakai' : 'Pakai') + '</small></button>';
+      }).join('') + '</div><p class="fine sk-cr">Kredit model: ' + JN.Skins.ids.map(function (i) { return esc(JN.Skins.meta[i].credit); }).join('; ') + '.</p>');
+      ctl.el.querySelectorAll('.sk-item').forEach(function (b) { b.onclick = async function () { JN.Audio.click(); await B.setSkin(b.getAttribute('data-sk')); draw(); }; });
+    }
+    draw();
+  };
   /* ---------- tombol di menu ---------- */
   function addBtn() {
     var nav = document.querySelector('.lb-icons'); if (!nav || document.getElementById('lb-badge')) return;
@@ -4965,6 +4977,10 @@ button.side:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink);
     b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg>';
     b.onclick = function () { JN.Audio.click(); B.open(); };
     nav.insertBefore(b, document.getElementById('lb-set') || null);
+    var k = document.createElement('button'); k.id = 'lb-skin'; k.type = 'button'; k.className = 'ico'; k.setAttribute('aria-label', 'Skin pion'); k.title = 'Skin pion';
+    k.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="3.5"/><path d="M12 11c-3 0-4.6 2.2-4.6 4.6 0 1 .5 1.6 1.2 1.9L7 20.5h10l-1.6-3c.7-.3 1.2-.9 1.2-1.9C16.6 13.2 15 11 12 11z"/></svg>';
+    k.onclick = function () { JN.Audio.click(); B.openSkin(); };
+    nav.insertBefore(k, document.getElementById('lb-set') || null);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addBtn); else addBtn();
 })();
